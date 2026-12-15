@@ -7,7 +7,13 @@
 <meta name="description" content="Our year in Thylea: the 2026 Wrapped of our Odyssey of the Dragonlords campaign.">
 <meta property="og:title" content="Odyssey of the Dragonlords: 2026 Wrapped">
 <meta property="og:description" content="21 sessions, 3 Great Labours, 6 villains slain. Tap through our year in Thylea.">
-<meta property="og:image" content="img/heartlands.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fokkinkniels.github.io/ootd-wrapped/">
+<meta property="og:image" content="https://fokkinkniels.github.io/ootd-wrapped/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1836">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Alegreya+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap">
@@ -129,6 +135,33 @@ p,h1,h2,h3,ul,ol,figure{margin:0}
 .qc p{font-style:italic;font-size:18px;line-height:1.3}
 .qc small{display:block;font-weight:700;font-size:14px;opacity:.75;margin-top:6px}
 .stackq{display:grid;gap:10px}
+.quiz{display:grid;gap:16px;padding:20px 16px 18px;border-radius:24px;background:rgba(20,12,8,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,240,215,.18);color:#f6efe0;touch-action:manipulation}
+.quiz .prog{display:flex;gap:5px;margin:0}
+.quiz .prog i{flex:1;height:4px;border-radius:2px;background:rgba(246,239,224,.22)}
+.quiz .prog i.d{background:rgba(246,239,224,.65)}
+.quiz .prog i.c{background:#e9b84a}
+.quiz .qq{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:21px;line-height:1.3;min-height:4em;display:flex;align-items:center;margin:0}
+.quiz .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quiz .opts button{appearance:none;border:0;background:rgba(246,239,224,.08);color:inherit;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:6px;padding:12px 6px 10px;border-radius:18px;font-weight:800;font-size:15px;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .15s}
+.quiz .opts button:active{transform:scale(.95)}
+.quiz .opts img{width:100%;max-width:96px;aspect-ratio:1;border-radius:50%;transition:filter .3s,box-shadow .3s;pointer-events:none}
+.quiz .opts span{pointer-events:none}
+.quiz.done .opts button{cursor:default}
+.quiz.done .opts img{filter:grayscale(.9) brightness(.55)}
+.quiz.done .opts .ok{background:rgba(110,190,100,.28)}
+.quiz.done .opts .ok img{filter:none;box-shadow:0 0 0 3px #8fd07a}
+.quiz.done .opts .no{background:rgba(224,90,79,.28)}
+.quiz.done .opts .no img{filter:none;box-shadow:0 0 0 3px #e46a5e}
+.quiz .res{margin:0;min-height:1.4em;text-align:center;font-weight:800;font-size:17px;opacity:.6}
+.quiz .res.good{color:#a6e094;opacity:1}
+.quiz .res.bad{color:#f08a7f;opacity:1}
+.quiz .nx{appearance:none;border:0;font:inherit;cursor:pointer;justify-self:stretch;padding:13px 18px;border-radius:999px;background:#e9b84a;color:#2a1a0c;font-weight:800;font-size:16px;visibility:hidden}
+.quiz.done .nx,.quiz.end .nx{visibility:visible}
+.quiz.end .qq{flex-direction:column;justify-content:center;text-align:center;gap:6px}
+.quiz.end .opts{display:none}
+.quiz .sc{font-size:64px;line-height:1;color:#e9b84a}
+.quiz .sc small{font-size:26px;opacity:.7}
+.countdown{font-variant-numeric:tabular-nums}
 .solo{width:min(200px,52vw)}
 .solo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
 #pop{position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(3,8,26,.6);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -252,13 +285,15 @@ const chapters=[
  [{c:'night',bg:'pastoral',low:1,h:`<p class="kick">The talk of Estoria</p><p class="big s">4 / 4</p><p class="lbl">Wine Festival contests won</p><p class="txt">And people have not stopped talking about you since.</p>`},
   {c:'olive',bg:'a-satyr',tint:0.75,h:`<p class="kick">Festival champions</p>${grid([['t-magus','Magus','','Drinking'],['t-cara','Cara','','Dancing, with Loreus'],['t-gaia','Gaia','','Storytelling'],['t-ravelion','Ravelion','','Goatling toss']],2,130)}<p class="txt">Also at the festival: an invisible, drunk Gaia became the Broekenspook of Estoria.</p>`},
   {c:'wine',bg:'a-streets',tint:0.86,h:`<p class="kick">What Thylea says about you</p>${quotes([['t-magus','"He kidnaps children!"','About Magus'],['t-gaia','"There are rumours she is a lost Titan."','About Gaia'],['t-cara','"That girl Cara from Mytros lives at a vineyard and is always drunk. She tells strange stories and comes across as quite mad."','About Cara'],['t-ravelion','"People who travelled with him say he sometimes sits awake in the middle of the night, in full armour, without moving… as if he is afraid to fall asleep again."','About Ravelion']])}<p class="txt" style="opacity:.7;font-size:.85em">Rumours, overheard. Not all of them are true.</p>`},
-  {c:'teal',bg:'a-nymphs',tint:0.86,top:1,h:`<p class="kick">Moments</p>${quotes([['t-dropje','The Great Boar falls and leaves a piglet behind. Cara takes him in: it’s a boy, and his name is Dropje.','Cara & Dropje, session 1'],['t-gaia','Stored a healing potion in her mouth to listen at a door, then spat it back.','Gaia, session 3'],['t-ravelion','Missed everything all fight, then charged in and tore into the hag. Magus stole the kill.','Ravelion, session 3'],['t-ravelion','“I am not a cow. I am a minotaur. I eat steak.”','Ravelion, session 4'],['t-magus','Carved <span class="fade">“Cara has a family…”</span> into tree bark. Then the words faded away.','Magus, session 6'],['t-gaia','Wanted the oxen. All of them. "Five hundred oxen."','Gaia, session 6'],['t-magus','Went down... to slimes.','Magus, session 7'],['t-gaia','Wild magic: the Astral Plane, a falling squirrel she is now terrified of, and a unicorn.','Gaia, session 7'],['t-ravelion','Took Parthala, the centaur shopkeeper, on a date and bought the expensive wine. Two sessions later, he told her everything.','Ravelion, sessions 8 and 10'],['t-pythor','Lost an arm-wrestle to Pythor, won the slapping contest and kept slapping.','Magus, session 9'],['t-cara','Stole the basilisk’s eggs with Gaia and tried to sell them to Pythor’s advisor.','Cara, session 9'],['t-gaia','Danced on the Rock of Estor (Performance 23) and called Gaius a little bitch.','Gaia, session 10'],['t-ravelion','Caught the broken bridge in a snowstorm with another natural 20.','Ravelion, session 12'],['t-dropje','Learned to play dead. On the Path of the Dead, of all places.','Cara & Dropje, session 12'],['t-magus','“Pacifist? Past een fist in je gezicht.”','Magus, session 17'],['t-gaia','Flirted with King Pythor, right after he suddenly turned handsome.','Gaia, session 18'],['t-ravelion','Snores. Loudly. Every long rest, the whole camp knows exactly where the minotaur is sleeping.','Ravelion, every night'],['t-dropje','By now he has mastered the backflip and never misses a meal.','Cara & Dropje']])}`}],
+  {c:'teal',bg:'a-nymphs',tint:0.86,top:1,h:`<p class="kick">Moments</p>${quotes([['t-dropje','The Great Boar falls and leaves a piglet behind. Cara takes him in: it’s a boy, and his name is Dropje.','Cara & Dropje, session 1'],['t-gaia','Stored a healing potion in her mouth to listen at a door, then spat it back.','Gaia, session 3'],['t-ravelion','Missed everything all fight, then charged in and tore into the hag. Magus stole the kill.','Ravelion, session 3'],['t-ravelion','“I am not a cow. I am a minotaur. I eat steak.”','Ravelion, session 4'],['t-magus','Carved <span class="fade">“Cara has a family…”</span> into tree bark. Then the words faded away.','Magus, session 6'],['t-gaia','Wanted the oxen. All of them. "Five hundred oxen."','Gaia, session 6'],['t-magus','Went down... to slimes.','Magus, session 7'],['t-gaia','Wild magic: the Astral Plane, a falling squirrel she is now terrified of, and a unicorn.','Gaia, session 7'],['t-ravelion','Took Parthala, the centaur shopkeeper, on a date and bought the expensive wine. Two sessions later, he told her everything.','Ravelion, sessions 8 and 10'],['t-pythor','Lost an arm-wrestle to Pythor, won the slapping contest and kept slapping.','Magus, session 9'],['t-cara','Stole the basilisk’s eggs with Gaia and tried to sell them to Pythor’s advisor.','Cara, session 9'],['t-gaia','Danced on the Rock of Estor (Performance 23) and called Gaius a little bitch.','Gaia, session 10'],['t-ravelion','Caught the broken bridge in a snowstorm with another natural 20.','Ravelion, session 12'],['t-dropje','Learned to play dead. On the Path of the Dead, of all places.','Cara & Dropje, session 12'],['t-magus','“Pacifist? Past een fist in je gezicht.”','Magus, session 17'],['t-gaia','Flirted with King Pythor, right after he suddenly turned handsome.','Gaia, session 18'],['t-ravelion','Snores. Loudly. Every long rest, the whole camp knows exactly where the minotaur is sleeping.','Ravelion, every night'],['t-dropje','By now he has mastered the backflip and never misses a meal.','Cara & Dropje']])}`},
+  {c:'clay',bg:'a-games',tint:0.82,h:`<p class="kick">Quiz time</p><p class="lbl">Who did it?</p><p class="tip">Eleven deep cuts from the session notes.</p><div class="quiz" data-quiz></div>`}],
  [{c:'night',bg:'a-voyage',tint:0.6,h:`<p class="kick">Last but not least</p><p class="lbl xl">Your highlights</p>${grid(party,4,80)}<p class="txt">The year in your own words.</p>`},
   {c:'night',bg:'pc-magus',low:1,h:`<p class="kick">Player highlight</p><p class="lbl">Magus</p><p class="quote">Treasured the small moments with the NPCs and the kids, dealt ruthless killing blows with his spear, and now that he knows his family may be alive, he wants to put down the drink.</p>`},
   {c:'night',bg:'pc-gaia',low:1,h:`<p class="kick">Player highlight</p><p class="lbl">Gaia</p><p class="quote">Landed a crit in the very first session, became the Broekenspook of Estoria, and somehow slipped out of Sydon’s grasp.</p>`},
   {c:'night',bg:'pc-cara',low:1,h:`<p class="kick">Player highlight</p><p class="lbl">Cara</p><p class="quote">Raised Dropje from a tiny piglet into the best-behaved pig in Thylea, and learned that fire, the thing she hated most, can also bring new and good things.</p>`},
   {c:'night',bg:'pc-ravelion',low:1,h:`<p class="kick">Player highlight</p><p class="lbl">Ravelion</p><p class="quote">His answer is still on its way.</p>`}],
- [{c:'night',bg:'mytros',low:1,h:`<p class="kick">Coming in 2027</p><p class="lbl xl">Summoned by the King</p><p class="txt">A letter with the royal seal is waiting. Mytros calls for its Heroes of the Prophecy.</p><p class="txt">Kyrah’s instruments are still missing. Demetria is still counting the days. And Volkan’s forge is still burning.</p><p class="txt" style="font-weight:800">See you at the table.</p>`}]
+ [{c:'olive',bg:'mossy',tint:0.62,h:`<p class="kick">Meanwhile, in the Oldwood</p><p class="big s countdown" data-from="365" data-to="337">365</p><p class="lbl">days left</p><p class="txt">to bring Saturnia’s heartwood back to Demetria. Give or take. She is counting. You should be too.</p>`},
+  {c:'night',bg:'mytros',low:1,h:`<p class="kick">Coming in 2027</p><p class="lbl xl">Summoned by the King</p><p class="txt">A letter with the royal seal is waiting. Mytros calls for its Heroes of the Prophecy.</p><p class="txt">Kyrah’s instruments are still missing. And Volkan’s forge is still burning.</p><p class="txt" style="font-weight:800">See you at the table.</p>`}]
 ];
 
 const app=document.getElementById('app'),col=document.getElementById('col'),bars=document.getElementById('bars'),rail=document.getElementById('rail'),count=document.getElementById('count'),pop=document.getElementById('pop'),popBody=document.getElementById('pop-body');
@@ -361,11 +396,54 @@ function render(n,k=0){
  activate(k);
  preload(ch+1);
 }
+const QUIZ=[
+ ['Cast Charm Person on the barmaid of the Sour Vintage.','gaia'],
+ ['Stole the kill on the hag, after someone else did all the damage.','magus'],
+ ['Knew where the basilisk lair was.','cara'],
+ ['Tried to build an igloo in the mountains.','ravelion'],
+ ['Called Gaius “a little bitch”.','gaia'],
+ ['Fell from a height in the shape of a deer.','cara'],
+ ['Snapped every flying sword in half.','magus'],
+ ['Is convinced he is very good at the Game of Twenty Squares.','ravelion'],
+ ['Left a pair of leather shoes at the Hands of Kentimane.','cara'],
+ ['Threw a lightning javelin at a rolling boulder and one-shot it.','magus'],
+ ['Really wanted a cool black helmet.','ravelion']];
+const HEROES=['magus','gaia','cara','ravelion'];
+const cap=h=>h[0].toUpperCase()+h.slice(1);
+function initQuiz(el){
+ el.classList.add('ready');let n=0,score=0;
+ el.addEventListener('click',e=>e.stopPropagation());
+ el.addEventListener('touchend',e=>e.stopPropagation());
+ const show=()=>{
+  el.classList.remove('done','end');
+  if(n>=QUIZ.length){
+   el.classList.add('end');
+   el.innerHTML=`<p class="qq"><b class="sc">${score}<small>/${QUIZ.length}</small></b>${score>=QUIZ.length-1?'The Oracle herself is impressed.':score>=QUIZ.length/2?'Not bad, heroes.':'Back to the session notes with you.'}</p><div class="opts"></div><p class="res"></p><button class="nx" type="button">Play again</button>`;
+   el.querySelector('.nx').onclick=()=>{n=0;score=0;show()};return}
+  const [q,a]=QUIZ[n];
+  el.innerHTML=`<p class="prog">${QUIZ.map((_,i)=>`<i class="${i<n?'d':i===n?'c':''}"></i>`).join('')}</p><p class="qq">“${q}”</p><div class="opts">${HEROES.map(h=>`<button type="button" data-h="${h}"><img src="${im('t-'+h)}" alt=""><span>${cap(h)}</span></button>`).join('')}</div><p class="res">Tap a hero</p><button class="nx" type="button">${n+1<QUIZ.length?'Next question':'See your score'}</button>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   if(el.classList.contains('done'))return;el.classList.add('done');
+   const ok=b.dataset.h===a;if(ok)score++;
+   el.querySelector(`[data-h="${a}"]`).classList.add('ok');if(!ok)b.classList.add('no');
+   const r=el.querySelector('.res');r.classList.add(ok?'good':'bad');r.textContent=ok?'Correct!':`Nope. It was ${cap(a)}.`;
+  });
+  el.querySelector('.nx').onclick=()=>{n++;show()};
+ };
+ show();
+}
+function runCount(el){
+ el.classList.add('ran');const a=+el.dataset.from,b=+el.dataset.to,t0=performance.now(),d=2600;
+ const tick=t=>{const x=Math.min(1,(t-t0-500)/d);if(x>0)el.textContent=Math.round(a-(a-b)*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+}
 function activate(k){
  if(k<0)return;
  p=k;
  col.style.scrollSnapType=panels[k].offsetHeight>col.clientHeight+8?'y proximity':'';
  panels[k].classList.add('in');
+ panels[k].querySelectorAll('.countdown:not(.ran)').forEach(runCount);
+ panels[k].querySelectorAll('[data-quiz]:not(.ready)').forEach(initQuiz);
  const [bg,fg]=C[chapters[ch][k].c];
  app.style.setProperty('--bg',bg);app.style.setProperty('--fg',fg);
  [...bars.children].forEach((b,j)=>b.firstChild.style.width=j<ch?'100%':j>ch?'0':`${(k+1)/panels.length*100}%`);
@@ -404,6 +482,7 @@ function openPop(key){
 function shut(){pop.classList.remove('open');col.focus({preventScroll:true})}
 col.tabIndex=-1;
 col.addEventListener('click',e=>{
+ if(!e.target.isConnected||e.target.closest('.quiz'))return;
  const t=e.target.closest('[data-pop]');
  if(t){openPop(t.dataset.pop);return}
  const r=app.getBoundingClientRect();
