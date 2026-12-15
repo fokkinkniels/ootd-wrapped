@@ -30,17 +30,18 @@ p,h1,h2,h3,ul,ol,figure{margin:0}
 #rail i.on{height:18px;opacity:.95}
 #col{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 #col::-webkit-scrollbar{display:none}
-.panel{position:relative;min-height:100%;scroll-snap-align:start;padding:calc(var(--safe-t) + 60px) 28px calc(var(--safe-b) + 70px);display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--pbg);color:var(--pfg);overflow:hidden}
+.panel{position:relative;min-height:100%;scroll-snap-align:start;padding:calc(var(--safe-t) + 60px) 28px calc(var(--safe-b) + 70px);display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--pbg);color:var(--pfg);overflow:clip}
 .panel.low{justify-content:flex-end;padding-bottom:calc(var(--safe-b) + 64px)}
 .panel.top{justify-content:flex-start}
 .panel > *{position:relative;z-index:1}
-.panel > .art,.panel > .bg,.panel > .shade{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.panel > .art,.panel > .bg,.panel > .shade,.panel > .tint{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .bg{object-fit:cover}
+.tint{background:var(--pbg)}
 .shade{background:linear-gradient(180deg,rgba(5,8,20,.5) 0%,rgba(5,8,20,.05) 28%,rgba(5,8,20,.35) 55%,rgba(5,8,20,.93) 100%)}
 .photo{text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .art{pointer-events:none;overflow:hidden}
-.panel > :not(.art):not(.bg):not(.shade):not(.hint){opacity:0;transform:translateY(18px)}
-.panel.in > :not(.art):not(.bg):not(.shade):not(.hint){opacity:1;transform:none;transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.panel > :not(.art):not(.bg):not(.shade):not(.tint):not(.hint){opacity:0;transform:translateY(18px)}
+.panel.in > :not(.art):not(.bg):not(.shade):not(.tint):not(.hint){opacity:1;transform:none;transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
 .panel.in > :nth-child(3){transition-delay:.06s}.panel.in > :nth-child(4){transition-delay:.12s}.panel.in > :nth-child(5){transition-delay:.18s}.panel.in > :nth-child(6){transition-delay:.24s}.panel.in > :nth-child(7){transition-delay:.3s}
 .panel.in > .bg{animation:zoom 9s ease-out both}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
@@ -73,17 +74,53 @@ p,h1,h2,h3,ul,ol,figure{margin:0}
 .glass{background:color-mix(in srgb,var(--pfg) 9%,transparent);border-radius:18px;padding:4px 16px;backdrop-filter:blur(4px)}
 .row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--pfg) 14%,transparent);line-height:1.25}
 .row:last-child{border-bottom:0}
-.row > img,.ph,.quad{width:48px;height:48px;border-radius:50%}
+.row > img,.ph{width:48px;height:48px;border-radius:50%}
 .row > img{object-fit:cover}
 .ph{display:grid;place-items:center;font-family:Cinzel,serif;font-weight:800;font-size:17px;border:2px solid color-mix(in srgb,var(--pfg) 35%,transparent)}
-.quad{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.quad img{width:100%;height:100%;object-fit:cover}
 .row b{font-weight:700}
+.it{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffaf0,#e2cfa6);box-shadow:inset 0 0 0 3px #a8742c,0 2px 6px rgba(0,0,0,.25)}
+.it img{width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.mapbox{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#cdbf95;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.world{position:absolute;left:0;top:0;width:1000px;height:661px;transform-origin:0 0;transition:transform 1.3s cubic-bezier(.45,.05,.25,1)}
+.world img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.world svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.world .reveal{fill:none;stroke-linejoin:round;stroke:#fff;stroke-width:16;stroke-linecap:round;transition:stroke-dashoffset 3s linear}
+.world .halo{fill:none;stroke-linejoin:round;stroke:rgba(255,246,224,.9);stroke-width:5.5;stroke-linecap:round;stroke-dasharray:7 5}
+.world .trail{fill:none;stroke-linejoin:round;stroke:#8f1414;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 5}
+.world.over .trail{stroke-width:5.5}.world.over .halo{stroke-width:10}
+.world .leg{opacity:.5;transition:opacity .6s}.world .leg.cur,.world.over .leg{opacity:1}
+.world .leg.cur .halo,.world .leg.cur .trail{animation:march 1.4s linear infinite}
+@keyframes march{to{stroke-dashoffset:-12}}
+.stop{opacity:0;transition:opacity .3s}
+.stop.on{opacity:1}
+.stop .dot{fill:#e9b84a;stroke:#3a1d0b;stroke-width:1.8}
+.stop .ring{fill:none;stroke:#fff3c4;stroke-width:2.5;opacity:0}
+.stop.cur .ring{animation:ring 1.5s ease-out infinite}
+.journey{padding-bottom:calc(var(--safe-b) + 90px)}
+.mapwrap{position:sticky;top:calc(var(--safe-t) + 40px);z-index:3;margin:0 -28px;padding:8px 28px 18px;background:linear-gradient(var(--pbg) 88%,transparent)}
+.mapwrap::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:80px;background:var(--pbg)}
+.steps{display:grid}
+.step{min-height:calc(var(--colh,800px) * .5);padding:14px 0}
+.step:last-child{min-height:calc(var(--colh,800px) * .62)}
+.step .card{display:grid;gap:8px;padding:14px 16px 16px;border-radius:18px;background:color-mix(in srgb,var(--pfg) 8%,transparent);opacity:.4;transition:opacity .35s}
+.step.on .card{opacity:1}
+.step .pic{display:block;width:calc(100% + 32px);margin:-14px -16px 4px;aspect-ratio:16/7;object-fit:cover;border-radius:18px 18px 0 0}
+.step .when{font-family:Cinzel,serif;font-weight:800;font-size:13px;letter-spacing:.06em;color:#e9b84a}
+.step h3{font-family:Cinzel,serif;font-size:23px;line-height:1.1}
+.step .lab{font-weight:800;font-size:15px;color:#9fd18b}
+.step .fell{font-family:Cinzel,serif;font-weight:800;font-size:12px;letter-spacing:.08em;opacity:.7;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;background:color-mix(in srgb,var(--pfg) 12%,transparent);font-weight:700;font-size:15px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.stats{display:grid;gap:4px}
+.stats div{display:flex;align-items:baseline;gap:16px}
+.stats b{font-family:Cinzel,serif;font-weight:900;font-size:clamp(56px,17vw,88px);line-height:1;min-width:1.25em}
+.stats span{font-family:Cinzel,serif;font-weight:800;font-size:clamp(20px,6vw,26px)}
+@keyframes ring{from{r:5;opacity:.95}to{r:18;opacity:0}}
 .row small{display:block;opacity:.75;font-size:15px;margin-top:2px}
 .row > span:last-child{font-family:Cinzel,serif;font-weight:800;white-space:nowrap}
-.rank .row{grid-template-columns:28px 52px minmax(0,1fr) auto}
+.rank .row{grid-template-columns:34px minmax(0,1fr) auto;padding:14px 0}
 .rank .n{font-family:Cinzel,serif;font-weight:900;font-size:26px}
-.rank .row > img,.rank .ph{width:52px;height:52px}
 .sub{font-family:Cinzel,serif;font-weight:800;font-size:15px;letter-spacing:.06em;opacity:.8;margin-top:6px}
 .qc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--pfg) 9%,transparent)}
 .qc img{width:52px;height:52px;border-radius:50%;object-fit:cover}
@@ -92,12 +129,6 @@ p,h1,h2,h3,ul,ol,figure{margin:0}
 .stackq{display:grid;gap:10px}
 .solo{width:min(200px,52vw)}
 .solo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
-.mlist{display:grid;gap:9px;list-style:none;padding:0}
-.mlist li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;font-size:18px;line-height:1.25}
-.mlist b{font-family:Cinzel,serif;font-weight:800;color:#e9b84a}
-.month{display:grid;gap:8px;padding-bottom:6px}
-.month h3{font-family:Cinzel,serif;font-size:20px;color:#e9b84a}
-.month img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-top:4px}
 #pop{position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(3,8,26,.6);opacity:0;pointer-events:none;transition:opacity .25s}
 #pop.open{opacity:1;pointer-events:auto}
 #pop .pane{position:relative;background:#f6efe0;color:#1a1410;max-height:86%;overflow-y:auto;border-radius:24px 24px 0 0;padding:0 0 calc(var(--safe-b) + 18px);transform:translateY(40px);transition:transform .3s cubic-bezier(.2,.8,.2,1);outline:none}
@@ -125,7 +156,7 @@ p,h1,h2,h3,ul,ol,figure{margin:0}
 
 <script>
 {
-const im=n=>`img/${n}${n.startsWith('t-')?'.webp':'.jpg'}`;
+const im=n=>`img/${n}${/^[ti]-/.test(n)?'.webp':'.jpg'}`;
 const party=[['t-magus','Magus'],['t-gaia','Gaia'],['t-cara','Cara'],['t-ravelion','Ravelion']];
 const C={night:['#0b1836','#f6efe0'],clay:['#c9552c','#fff4e6'],gold:['#e9b84a','#1d1206'],sea:['#1458a6','#f2f7ff'],olive:['#3f5a2a','#f3f1df'],wine:['#7a1d34','#fbe9ec'],ink:['#121012','#f6efe0'],teal:['#0f6f6a','#eefaf8']};
 
@@ -135,16 +166,16 @@ const key=Array.from({length:10},(_,k)=>`M${k*40} 60 h40 v40 h-24 v-20 h12`).joi
 const meander=c=>`<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="${c}" stroke-width="8" opacity=".18"><path d="${key}"/><path transform="translate(0 680)" d="${key}"/></g></svg>`;
 
 const grid=(a,n,max=150)=>`<div class="grid" style="--n:${n};--max:${max}px">${a.map(t=>`<figure${t[2]?` data-pop="${t[2]}" role="button" tabindex="0"`:''}><img src="${im(t[0])}" alt="">${t[1]}${t[3]?`<small>${t[3]}</small>`:''}</figure>`).join('')}</div>`;
-const lead=r=>r.tok?`<img src="${im(r.tok)}" alt="">`:r.quad?`<span class="quad">${r.quad.map(t=>`<img src="${im(t)}" alt="">`).join('')}</span>`:`<span class="ph">${r.ph??'◆'}</span>`;
+const lead=r=>r.item?`<span class="it"><img src="${im(r.item)}" alt=""></span>`:r.tok?`<img src="${im(r.tok)}" alt="">`:r.quad?`<span class="quad">${r.quad.map(t=>`<img src="${im(t)}" alt="">`).join('')}</span>`:`<span class="ph">${r.ph??'◆'}</span>`;
 const rows=a=>`<div class="glass">${a.map(r=>`<div class="row"${r.pop?` data-pop="${r.pop}"`:''}>${lead(r)}<span><b>${r.t}</b>${r.s?`<small>${r.s}</small>`:''}</span><span>${r.v??''}</span></div>`).join('')}</div>`;
-const rank=a=>`<div class="glass rank">${a.map((r,k)=>`<div class="row"><span class="n">${k+1}</span>${lead(r)}<span><b>${r.t}</b>${r.s?`<small>${r.s}</small>`:''}</span><span>${r.v}</span></div>`).join('')}</div>`;
+const rank=a=>`<div class="glass rank">${a.map((r,k)=>`<div class="row"><span class="n">${k+1}</span><span><b>${r.t}</b>${r.s?`<small>${r.s}</small>`:''}</span><span>${r.v}</span></div>`).join('')}</div>`;
 const quotes=a=>`<div class="stackq">${a.map(q=>`<div class="qc"><img src="${im(q[0])}" alt=""><div><p>${q[1]}</p>${q[2]?`<small>${q[2]}</small>`:''}</div></div>`).join('')}</div>`;
 
 const POP={
- kyrah:['t-kyrah','God of music','Kyrah','She hired you for the boar hunt and never left. In session 4 the mask came off: your travel companion is the goddess of music.'],
+ kyrah:['t-kyrah','God of music','Kyrah','She hired you for the boar hunt and never left. In session 4 the mask came off: your travel companion is the goddess of music. She is convinced she is your favourite, and she will not stop bringing it up.'],
  pythor:['t-pythor','God of battle','Pythor','King of Estoria, champion arm-wrestler and Magus’ father. Magus swore to him that Anora would be saved, and kept that oath on the Rock of Estor.'],
  volkan:['t-volkan','God of the forge','Volkan','A grumpy dwarf smith who came back to life when the fires of the Mithral Forge were lit again.'],
- sydon:['t-sydon','God of storms','Sydon','The Lord of Storms. He came for Gaia in session 15, and he will not have forgotten.'],
+ sydon:['t-sydon','God of storms','Sydon','The Lord of Storms. A trapped chest in the Necropolis brought Gaia before him, and he will not have forgotten.'],
  breaca:['t-breaca','Session 3','Breaca','A priest of Sydon, waiting for you at the Oracle’s door. She fell there, and her purse held 35 gp.'],
  helleka:['t-helleka','Session 3','Helleka','The sea hag who held the Oracle captive. She left behind a pearl worth 100 gp.'],
  graxis:['t-graxis','Session 14','Graxis the Butcher','The minotaur skeleton guarding the Tomb of Xander. He missed every single attack the first time, then came back and one-shot Ravelion.'],
@@ -159,7 +190,7 @@ const POP={
  blemys:['t-blemys','Session 19','The Blemys','Zephyrus’ headless cyclops, his face in his chest.'],
  mound:['t-mound','Session 20','The shambling mound','It rose with the awakened trees and vine blights of the Oldwood.'],
  loreus:['t-loreus','Joined in session 7','Loreus the Lovestruck','The satyr from the Mossy Temple. Writes love letters all day, mostly about Cara.'],
- dropje:['t-dropje','Joined in session 1','Dropje','Cara’s piglet from the boar hunt. Plays dead, saved the day against Zephyrus, still can’t do a backflip.'],
+ dropje:['t-dropje','Joined in session 1','Dropje','Cara’s piglet from the boar hunt. Plays dead, does backflips, always finds food, and saved the day against Zephyrus.'],
  pup:['t-pup','Joined in session 18','The cerberus pup','Found chewing a bone on a pile of coins in the Mithral Forge. Magus took him home.'],
  'p-oracle':['oracle-w','Session 3','The Temple of the Oracle','Breaca and Helleka fell at the door. The Oracle spoke four prophecies, and you swore the Oath of Fellowship.'],
  'p-estoria':['estoria-w','Sessions 5–11','Estoria','The largest town on the Arkelon, home of King Pythor and the Wine Festival. You found Alfie, survived eight wild magic surges and ended the drought.'],
@@ -168,78 +199,159 @@ const POP={
  'p-necropolis':['necropolis-w','Sessions 12–14','The Necropolis of Telamok','At the end of the Path of the Dead. Damon the lich gave you the Blade of Brightness, and Graxis waited in the Tomb of Xander.'],
  'p-falls':['falls-w','On the road','The Great Arkelon Falls','Where the Arkelon thunders down. Loud, wet and absolutely worth the detour.'],
  'p-forge':['forge-w','Sessions 16–18','The Mithral Mines and Forge','Troglodytes, a king with riddles and a mine full of cerberus hounds. The Forgekeeper is free and the Forge burns again.'],
- 'p-helios':['helios-w','Session 19','The Helios Shrine','A crumbling temple to a forgotten sun god, close to the Dead Falls. Zephyrus sang here, and you walked out with a golden statue worth 1,000 gp.'],
+ 'p-helios':['helios-w','Session 19','The Helios Shrine','A crumbling temple to a forgotten sun god, on the edge of the Oldwood. Zephyrus sang here, and you walked out with a golden statue worth 1,000 gp.'],
  'p-grove':['grove-w','Session 20','The Empusa Grove','Deep in the Oldwood, where Xanthe the Empusa was finally set free.']
 };
 
-const sessions=[["0","Session zero","Ground rules, epic heroism and making four heroes"],["1","The Great Boar","The Sour Vintage, Kyrah's job and Gaia's lightning bolt"],["2","The road to the Oracle","Faustus, Pamela and a stolen cart, stolen back"],["3","The Oracle's temple","Breaca and Helleka fall, four prophecies, the Oath of Fellowship"],["4","Kyrah unmasked","Tabatha's sacrifice, Lutheria's first dream, a manticore"],["5","Estoria","Alfie, eight wild magic surges and the King's Daughter"],["6","Into the Oldwood","Goatlings and Corinna"],["7","The Mossy Temple","Demetria's deal and a drink from the Horn of Balmytria"],["8","Children home","The Javelin of Lightning, the Wine Festival and a level up"],["9","The basilisk hunt","A secret slaughter and seven gemstones"],["10","The Rock of Estor","Chained up for Sydon, then Woodhike and the stolen coin"],["11","Korvetta's gang","The Burnished Coin is won back"],["12","The Path of the Dead","Snow, shadow mastiffs and Damon the lich"],["13","The Necropolis","The Blade of Brightness and the boulder trap"],["14","The Tomb of Xander","Graxis the Butcher falls"],["15","Sydon","The Lord of Storms comes for Gaia, centaurs and a cyclops attack"],["16","Troglodyte caves","Riddles with a king, and no mercy for his brood"],["17","The Mithral Mines","The Troglodyte King and the cerberus hounds"],["18","The Forge burns again","The Forgekeeper freed, Volkan returns, Lutheria's second dream"],["19","The Helios Shrine","Zephyrus, his Blemys and the fight of the year"],["20","Envoy of the Oldwoods","Xanthe the Empusa set free"]];
-const places=['The Sour Vintage','The Temple of the Oracle','Estoria','The Oldwood and the Mossy Temple','Woodhike','The basilisk lair','Korvetta’s hideout','The Necropolis of Telamok','The Tomb of Xander','West Estor Fort','The Great Arkelon Falls','The troglodyte caves','The Mithral Mines and Forge','The Helios Shrine','The Empusa Grove'];
-const months=[["May","Four Heroes Are Made","Session zero. Four heroes are made."],["Jun","The Great Boar and the Oracle","The Great Boar falls, Helleka dies, the Oracle speaks and you swear the Oath of Fellowship. Kyrah turns out to be a goddess.","oracle-w"],["Jul","Into the Oldwood","Goatlings, the Mossy Temple and the deal with Demetria.","mossy-w"],["Aug","Wine, Basilisks and the Rock of Estor","The Wine Festival, the secret basilisk hunt, the Rock of Estor and Korvetta's gang.","pastoral-w"],["Sep","The Path of the Dead","Damon the lich and the Tomb of Xander. Then Sydon comes for Gaia.","necropolis-w"],["Oct","The Troglodyte King","Riddles with the Troglodyte King and cerberus hounds in the mines."],["Nov","The Forge Burns Again","The Forge burns again, Volkan returns and Zephyrus sings.","forge-w"],["Dec","Envoy of the Oldwoods","Xanthe the Empusa is set free.","grove-w"]];
+const MP={vintage:[.5747,.4377],oracle:[.4585,.459],estoria:[.2415,.2867],mossy:[.3475,.5643],woodhike:[.2549,.4401],necropolis:[.1644,.3592],westfort:[.1083,.3047],forge:[.0342,.3271],helios:[.4689,.5094],grove:[.8711,.6917]};
+const ROADS={"vintage-oracle":[[574.3,289.0],[573.5,295.1],[561.3,295.1],[545.8,300.0],[538.8,300.5],[532.7,307.4],[532.3,309.4],[524.5,316.4],[518.4,320.5],[513.9,320.5],[510.6,322.1],[509.4,323.3],[509.4,325.4],[502.5,333.6],[493.1,337.2],[485.7,337.2],[475.1,339.7],[472.6,339.3],[466.1,329.5],[466.1,322.9],[464.5,321.3],[464.5,318.8],[454.7,311.5],[456.7,309.4],[458.3,303.3]],"oracle-estoria":[[458.3,303.3],[457.1,302.9],[457.1,301.3],[454.2,298.4],[454.2,296.4],[451.8,293.5],[450.6,293.5],[448.9,295.5],[447.3,295.5],[445.3,293.5],[442.4,293.1],[440.8,290.6],[439.1,290.6],[437.9,284.5],[437.1,283.7],[435.5,285.7],[433.4,282.9],[424.0,282.5],[412.6,289.8],[408.5,290.2],[405.6,292.3],[402.8,291.5],[399.9,282.9],[402.0,278.8],[399.1,270.2],[397.1,268.6],[395.0,268.6],[390.5,264.1],[377.5,257.1],[376.2,255.9],[377.0,251.0],[371.3,247.7],[368.1,244.0],[362.3,241.2],[352.9,239.5],[345.6,233.8],[342.7,230.6],[344.4,224.0],[341.5,219.9],[341.9,213.8],[339.1,209.7],[337.0,208.5],[327.6,207.7],[326.0,206.0],[321.5,204.8],[319.9,202.3],[319.9,197.0],[316.2,193.4],[309.2,190.9],[305.1,185.6],[297.8,186.0],[297.4,184.4],[292.9,183.5],[285.9,180.3],[281.5,180.7],[279.4,178.6],[274.5,177.0],[268.4,182.3],[268.0,184.0],[264.7,186.0],[262.7,184.8],[254.9,185.2],[252.9,182.7],[245.5,189.3],[241.4,189.3]],"estoria-mossy":[[241.4,189.3],[245.5,189.3],[252.9,182.7],[254.9,185.2],[262.7,184.8],[264.7,186.0],[268.0,184.0],[268.4,182.3],[274.5,177.0],[279.8,178.6],[281.5,180.7],[286.4,180.3],[289.6,182.3],[297.4,184.4],[297.8,186.0],[304.7,185.2],[309.2,190.9],[316.2,193.4],[319.9,197.0],[319.9,202.3],[321.5,204.8],[326.0,206.0],[327.6,207.7],[337.0,208.5],[339.1,209.7],[341.9,213.8],[341.5,219.9],[344.4,224.0],[344.4,226.9],[342.7,231.0],[345.6,233.8],[352.9,239.5],[362.7,241.2],[367.6,243.6],[371.3,247.7],[376.6,250.6],[376.2,255.9],[377.5,257.1],[391.3,264.9],[391.7,266.1],[389.7,268.2],[387.7,268.2],[381.9,274.7],[378.3,275.9],[376.2,275.5],[372.5,280.0],[368.9,282.5],[368.5,284.5],[364.4,285.7],[362.7,287.8],[362.7,300.0],[358.3,307.8],[358.3,311.1],[367.2,318.8],[367.6,320.9],[370.1,323.8],[370.5,327.0],[369.3,329.1],[366.8,329.9],[365.2,333.6],[365.2,336.4],[364.0,337.7],[366.0,345.8],[361.5,350.7],[355.8,350.3],[354.2,356.5],[348.0,360.5],[349.3,370.8],[347.2,372.8]],"estoria-woodhike":[[241.4,189.3],[256.5,202.8],[258.2,208.5],[263.1,209.3],[263.9,210.5],[265.1,214.2],[271.7,223.6],[270.4,229.3],[268.8,231.0],[270.0,236.3],[276.6,244.0],[276.6,246.1],[270.8,257.9],[265.9,261.2],[259.4,262.8],[246.3,274.7],[245.1,281.7],[246.3,283.7],[255.7,284.5],[260.2,287.4],[260.2,289.4],[259.0,290.6],[254.5,290.6]],"estoria-necropolis":[[241.4,189.3],[256.5,202.8],[258.2,208.5],[263.1,209.3],[263.9,210.5],[265.1,214.2],[271.7,223.6],[270.4,229.3],[268.8,231.0],[270.0,236.3],[276.6,244.0],[276.6,246.1],[270.8,257.9],[265.9,261.2],[259.4,262.8],[246.3,274.7],[245.1,281.7],[246.3,283.7],[255.7,284.5],[260.2,287.4],[260.2,289.4],[259.0,290.6],[254.5,290.2],[256.9,293.1],[254.5,297.2],[256.5,299.2],[259.0,299.6],[261.0,303.7],[258.6,306.6],[254.9,308.2],[253.3,310.3],[253.3,311.9],[250.8,314.4],[245.1,316.8],[245.1,319.3],[243.5,321.3],[243.9,325.0],[243.1,325.8],[243.9,327.8],[242.6,329.1],[231.6,328.7],[228.3,330.3],[220.6,330.3],[217.3,326.2],[216.5,322.9],[212.4,318.8],[212.4,317.2],[210.4,314.8],[210.8,311.5],[205.5,306.6],[206.3,306.6],[206.3,305.4],[203.8,301.7],[200.2,299.2],[198.9,295.1],[196.9,294.3],[193.6,290.2],[190.8,289.4],[188.3,286.6],[179.3,281.7],[164.2,280.8],[161.4,277.2],[152.4,275.5],[147.5,273.1],[136.4,273.1],[134.0,271.0],[122.5,271.8],[121.3,268.6],[122.5,271.8],[124.6,272.2],[134.0,271.0],[135.6,268.6],[143.4,267.8],[145.0,263.3],[147.1,261.6],[146.2,258.4],[153.2,253.4],[153.2,251.4],[158.1,246.9],[160.1,243.6],[159.7,241.6],[164.2,237.1]],"estoria-westfort":[[241.4,189.3],[234.9,184.0],[232.8,180.3],[227.9,181.9],[223.0,177.4],[218.1,175.8],[210.8,174.5],[203.8,175.0],[199.3,170.5],[193.2,167.6],[187.9,168.4],[181.4,167.6],[180.1,170.5],[177.3,173.3],[165.4,175.4],[150.3,174.5],[141.7,181.1],[137.3,177.8],[134.8,180.7],[132.8,180.3],[130.7,178.2],[129.9,181.1],[131.9,182.7],[133.2,186.8],[131.9,190.9],[129.5,194.2],[125.0,197.9],[121.3,197.9],[115.2,201.1],[108.3,201.1]],"westfort-forge":[[108.3,201.1],[102.5,206.0],[98.9,206.4],[93.5,206.0],[90.3,203.2],[84.2,201.9],[68.6,202.8],[65.8,205.6],[65.8,208.5],[68.2,208.9],[63.3,213.4],[60.5,214.6],[52.7,223.6],[48.2,223.6],[47.4,225.6],[45.3,225.6],[44.5,223.6],[40.4,223.6],[35.5,218.3],[33.5,217.9],[33.9,215.8]],"estoria-forge":[[241.4,189.3],[234.9,184.0],[232.8,180.3],[227.9,181.9],[223.0,177.4],[218.1,175.8],[210.8,174.5],[203.8,175.0],[199.3,170.5],[193.2,167.6],[187.9,168.4],[181.4,167.6],[180.1,170.5],[177.3,173.3],[165.4,175.4],[150.3,174.5],[141.7,181.1],[137.3,177.8],[134.8,180.7],[132.8,180.3],[130.7,178.2],[129.9,181.1],[131.9,182.7],[133.2,186.8],[131.9,190.9],[127.5,196.2],[125.0,197.9],[121.3,197.9],[115.2,201.1],[108.3,201.1],[102.5,206.0],[93.5,206.0],[90.3,203.2],[84.2,201.9],[68.6,202.8],[65.8,205.6],[65.8,208.5],[68.2,208.9],[63.3,213.4],[60.5,214.6],[52.7,223.6],[48.2,223.6],[47.4,225.6],[45.3,225.6],[44.5,223.6],[40.4,223.6],[35.5,218.3],[33.5,217.9],[33.9,215.8]],"estoria-helios":[[241.4,189.3],[245.5,189.3],[252.9,182.7],[254.9,185.2],[262.7,184.8],[264.7,186.0],[268.0,184.0],[268.4,182.3],[274.5,177.0],[276.1,177.0],[278.2,178.6],[279.8,178.6],[281.5,180.7],[286.4,180.3],[289.6,182.3],[297.4,184.4],[297.8,186.0],[304.7,185.2],[309.2,190.9],[316.2,193.4],[319.9,197.0],[319.9,202.3],[321.5,204.8],[329.2,208.1],[338.2,208.9],[341.9,213.8],[341.5,219.9],[344.4,224.0],[344.4,226.9],[342.7,231.0],[351.3,238.7],[356.6,240.8],[362.7,241.2],[367.6,243.6],[371.3,247.7],[376.6,250.6],[376.2,255.9],[377.5,257.1],[390.1,263.7],[395.0,268.6],[397.1,268.6],[399.9,271.4],[402.0,279.2],[395.0,286.6],[397.1,293.1],[396.7,300.5],[397.5,303.7],[404.8,309.0],[407.3,317.2],[407.3,319.3],[404.8,321.7],[400.3,324.6],[395.0,326.2],[395.0,327.8],[396.7,329.5],[395.8,335.6],[400.3,339.7],[414.6,342.2],[424.8,347.5],[427.3,347.1],[431.0,348.3],[437.1,347.1],[455.1,349.1],[458.7,347.9],[462.8,343.0],[466.5,342.2],[468.5,338.9],[468.5,336.4]],"estoria-grove":[[241.4,189.3],[245.5,189.3],[252.9,182.7],[254.9,185.2],[262.7,184.8],[264.7,186.0],[268.0,184.0],[268.4,182.3],[274.5,177.0],[276.1,177.0],[278.2,178.6],[279.8,178.6],[281.5,180.7],[286.4,180.3],[289.6,182.3],[297.4,184.4],[297.8,186.0],[304.7,185.2],[309.2,190.9],[316.2,193.4],[319.9,197.0],[319.9,202.3],[321.5,204.8],[329.2,208.1],[338.2,208.9],[341.9,213.8],[341.5,219.9],[344.4,224.0],[344.4,226.9],[342.7,231.0],[351.3,238.7],[356.6,240.8],[362.7,241.2],[367.6,243.6],[371.3,247.7],[376.6,250.6],[376.2,255.9],[377.5,257.1],[390.1,263.7],[395.0,268.6],[397.1,268.6],[399.9,271.4],[402.0,279.2],[395.0,286.6],[397.1,293.1],[396.7,300.5],[397.5,303.7],[404.8,309.0],[407.3,317.2],[407.3,319.3],[404.8,321.7],[400.3,324.6],[395.0,326.2],[395.0,327.8],[396.7,329.5],[395.8,335.6],[400.3,339.7],[414.6,342.2],[424.8,347.5],[427.3,347.1],[431.0,348.3],[437.1,347.1],[455.1,349.1],[458.7,347.9],[462.8,343.0],[467.3,341.3],[470.2,341.3],[473.9,339.3],[480.4,339.3],[487.7,337.2],[493.1,337.2],[501.6,334.4],[510.2,322.5],[518.4,320.5],[524.5,316.8],[531.9,309.9],[532.3,307.8],[538.8,300.9],[547.4,300.0],[557.2,296.0],[562.9,295.1],[595.2,295.5],[599.7,297.2],[602.9,296.8],[606.2,299.2],[606.6,302.5],[600.5,307.8],[597.2,313.1],[597.2,314.4],[600.9,318.8],[600.9,322.9],[602.1,324.2],[609.9,327.0],[616.8,331.1],[621.7,332.3],[622.5,336.4],[627.0,340.1],[642.2,342.6],[658.5,340.9],[663.8,343.0],[667.5,343.0],[673.2,349.1],[674.8,353.2],[675.2,358.1],[679.3,364.6],[679.3,367.1],[676.5,372.0],[677.7,379.8],[676.9,382.2],[678.1,385.1],[685.0,391.2],[685.9,394.1],[687.1,408.8],[684.6,414.5],[692.4,422.7],[700.2,423.5],[703.8,422.7],[706.7,421.0],[707.5,418.2],[711.6,414.1],[715.3,414.1],[719.4,416.1],[726.3,414.1],[729.2,412.5],[730.8,408.0],[734.5,405.1],[740.2,404.3],[747.1,404.3],[752.0,407.1],[754.1,409.2],[754.1,411.2],[758.6,414.5],[762.7,419.4],[774.1,419.4],[792.1,425.1],[806.4,421.9],[812.1,415.7],[814.1,414.9],[828.8,415.3],[832.9,417.8],[842.7,421.0],[851.7,427.6],[857.0,435.4],[864.8,437.4],[866.8,450.9],[870.9,457.0]],"helios-grove":[[468.5,336.4],[472.2,339.3],[475.5,339.7],[487.7,337.2],[493.1,337.2],[501.6,334.4],[510.2,322.5],[518.4,320.5],[524.5,316.8],[531.9,309.9],[532.3,307.8],[538.8,300.9],[547.4,300.0],[557.2,296.0],[562.9,295.1],[595.2,295.5],[599.7,297.2],[602.9,296.8],[606.2,299.2],[606.6,302.5],[600.5,307.8],[597.2,313.1],[597.2,314.4],[600.9,318.8],[600.9,322.9],[602.1,324.2],[609.9,327.0],[616.8,331.1],[621.7,332.3],[622.5,336.4],[627.0,340.1],[642.2,342.6],[658.5,340.9],[663.8,343.0],[667.5,343.0],[673.2,349.1],[674.8,353.2],[675.2,358.1],[679.3,364.6],[679.3,367.1],[676.5,372.0],[677.7,379.8],[676.9,382.2],[678.1,385.1],[685.0,391.2],[685.9,394.1],[687.1,408.8],[684.6,414.5],[692.4,422.7],[700.2,423.5],[703.8,422.7],[706.7,421.0],[707.5,418.2],[711.6,414.1],[715.3,414.1],[719.4,416.1],[726.3,414.1],[729.2,412.5],[730.8,408.0],[734.5,405.1],[740.2,404.3],[747.1,404.3],[752.0,407.1],[754.1,409.2],[754.1,411.2],[758.6,414.5],[762.7,419.4],[774.1,419.4],[792.1,425.1],[806.4,421.9],[812.1,415.7],[814.1,414.9],[828.8,415.3],[832.9,417.8],[842.7,421.0],[851.7,427.6],[857.0,435.4],[864.8,437.4],[866.8,450.9],[870.9,457.0]]};
+const STEPS=[
+ {k:'vintage',t:'The Sour Vintage',s:'Session 1 · June',x:'Kyrah hires you to hunt the Great Boar. Gaia ends it with one bolt of lightning, and Dropje joins the party.',f:['boar']},
+ {k:'oracle',t:'The Temple of the Oracle',s:'Sessions 2–3 · June',img:'oracle-w',x:'Faustus and Pamela on the road, then Breaca and Helleka at the temple door. The Oracle speaks four prophecies and gives you three Great Labours, and you swear the Oath of Fellowship.',f:['breaca','helleka']},
+ {k:'estoria',t:'Estoria',s:'Sessions 4–5',img:'estoria-w',x:'On the road: Tabatha’s sacrifice, Lutheria’s first dream and Alfie held up by bandits. In town: eight wild magic surges and the King’s Daughter.',f:['manticore']},
+ {k:'mossy',t:'The Mossy Temple',s:'Sessions 6–7 · July',img:'mossy-w',lab:'Great Labour I: the Horn of Balmytria',x:'Goatlings, Corinna and Loreus, then a deal with Demetria. The children go free, you drink from the Horn, and you owe her Saturnia’s heartwood within a year.',f:[]},
+ {k:'estoria',t:'Back in Estoria',s:'Sessions 8–10 · August',img:'pastoral-w',x:'The children home, the Javelin of Lightning and four wins at the Wine Festival, where the Broekenspook of Estoria is born and Ravelion takes Parthala, the centaur shopkeeper, on a date and buys the expensive wine. Then a secret basilisk hunt, and all four of you chained to the Rock of Estor in Anora’s place.',f:['basilisk']},
+ {k:'woodhike',t:'Woodhike',s:'Sessions 10–11 · August',img:'woodhike-w',x:'Korvetta’s gang stole the Burnished Coin. You took it back and brought peace to Woodhike.',f:[]},
+ {k:'estoria',t:'Estoria, again',s:'Session 11 · August',img:'est2-w',x:'A night at the theatre: Pythor flirts with Gaia, and the Broekenspook strikes again. The actors are not amused. Dropje’s training pays off, and Magus goes digging in the archives for his family.',f:[]},
+ {k:'necropolis',t:'The Necropolis of Telamok',s:'Sessions 12–15 · September',img:'necropolis-w',lab:'Great Labour II: the arms of the First Dragonlord',x:'Past Woodhike, south to the crossroads, then up the Path of the Dead. Snow, a broken bridge, Damon the lich gives Ravelion the Blade of Brightness, and in the Tomb of Xander, Graxis the Butcher finally falls. Then Gaia opens a trapped chest and finds herself face to face with Sydon.',f:['mastiff','graxis']},
+ {k:'estoria',t:'Home, with company',s:'Session 15 · September',img:'est3-w',x:'Just outside Estoria, Gaius, on his silver dragon Argyn, brings Sydon’s thanks for the ruined sacrifice: a centaur warband and a cyclops. In town, the Four Winds have stolen Kyrah’s instruments, and please, do not tell Volkan.',f:[]},
+ {k:'westfort',t:'West Estor Fort',s:'Sessions 15–16 · September',img:'fort-w',x:'A stop on the road to the Mithral Forge, along the river. Magus hears news of his wife and daughter.',f:[]},
+ {k:'forge',t:'The Mithral Mines and Forge',s:'Sessions 16–18 · October–November',img:'forge-w',lab:'Great Labour III: the Mithral Forge',x:'Riddles with the Troglodyte King, no mercy for his brood and cerberus hounds in the mines. The Forgekeeper is freed, Volkan returns, and a cerberus pup comes home with Magus.',f:['trogking','cerberus']},
+ {k:'estoria',t:'Estoria, a hero’s welcome',s:'Session 18 · November',img:'est4-w',x:'Griffons on the road home, but you sneak past. Volkan starts on the Axe of Xander, the Shield of Volkan and a manticore cloak, and Ravelion asks to be his apprentice. Lutheria’s second dream, a letter from the Envoys of the Oldwood, and more flirting between Pythor and Gaia.',f:[]},
+ {k:'helios',t:'The Helios Shrine',s:'Sessions 18–19 · November',img:'helios-w',x:'Zephyrus sings, his Blemys charges, and in the end Dropje saves the day. You leave with a golden statue worth 1,000 gp.',f:['zephyrus','blemys']},
+ {k:'grove',t:'The Empusa Grove',s:'Session 20 · December',img:'grove-w',x:'Envoys of the Oldwoods: awakened trees, a shambling mound and Xanthe the Empusa, burned and finally set free.',f:['mound','xanthe']}
+];
+const chip=k=>`<button class="chip" data-pop="${k}"><img src="${im(POP[k][0])}" alt="">${POP[k][2]}</button>`;
+const journey=`<div class="mapwrap"><div class="mapbox"><div class="world"><img src="img/map.jpg" alt="Map of the Heartlands"><svg viewBox="0 0 1000 661" aria-hidden="true"><defs></defs><g class="route"></g><g class="stops"></g></svg></div></div></div><div class="steps">${STEPS.map((st,i)=>`<div class="step" data-i="${i}"><div class="card">${st.img?`<img class="pic" src="${im(st.img)}" alt="">`:''}<p class="when">${st.s}</p><h3>${st.t}</h3>${st.lab?`<p class="lab">✓ ${st.lab}</p>`:''}<p>${st.x}</p>${st.f.length?`<p class="fell">Fell here</p><div class="chips">${st.f.map(chip).join('')}</div>`:''}</div></div>`).join('')}<div class="step" data-i="${STEPS.length}"><div class="card"><img class="pic" src="img/dragon-w.jpg" alt=""><p class="when">Sessions 1–20</p><h3>Every road led back to Estoria</h3><p>Ten places on the map, twenty sessions and one very long walk.</p><p>Just imagine how much shorter it would have been on the back of a dragon. Not that anyone is offering... yet.</p></div></div></div>`;
 
 const chapters=[
  [{c:'night',bg:'heartlands',low:1,h:`<p class="kick">Odyssey of the Dragonlords</p><h1 class="lbl xl">Our 2026 Wrapped</h1>${grid(party,4,72)}<p class="txt">Seven months in Thylea, from session zero to the Empusa Grove.</p>`,hint:'Tap to start'}],
- [{c:'clay',art:sun('#fff4e6'),h:`<p class="kick">You sat down at the table</p><p class="big">21</p><p class="lbl">times</p><p class="txt">Session zero on 27 May, then twenty sessions of heroism, bad decisions and pig training.</p>`},
-  {c:'clay',top:1,h:`<p class="kick">Every session</p>${rows(sessions.map(s=>({ph:s[0],t:s[1],s:s[2]})))}`}],
- [{c:'gold',art:meander('#1d1206'),h:`<p class="kick">Four heroes grew from level 1 to</p><p class="big">5</p>${grid(party,4,110)}`}],
- [{c:'sea',art:waves('#f2f7ff'),h:`<p class="kick">The Oracle gave you</p><p class="big">3</p><p class="lbl">Great Labours</p><ul class="chk"><li><i>✓</i><span>The Horn of Balmytria<small>Session 7</small></span></li><li><i>✓</i><span>The arms of the First Dragonlord<small>Session 14</small></span></li><li><i>✓</i><span>The Mithral Forge<small>Session 18</small></span></li></ul><p class="txt">All three done.</p>`},
-  {c:'night',bg:'mossy',low:1,h:`<p class="kick">Labour I · Session 7</p><p class="lbl">Drink from the Horn of Balmytria</p><p class="txt">Demetria let you drink from the bottomless horn in the Mossy Temple. You dreamed of a ship, a strange bronze object and a crew of skeletons.</p>`},
-  {c:'night',bg:'necropolis',low:1,h:`<p class="kick">Labour II · Sessions 12–14</p><p class="lbl">Claim the arms of the First Dragonlord</p><p class="txt">Down the Path of the Dead to Telamok, past Damon the lich, into the Tomb of Xander. Graxis the Butcher fell and the Axe of Xander came back to you.</p>`},
-  {c:'night',bg:'forge',low:1,h:`<p class="kick">Labour III · Sessions 16–18</p><p class="lbl">Light the fires of the Mithral Forge</p><p class="txt">Through the troglodyte caves and the cerberus-infested mines. The Forgekeeper is free and the Forge burns again.</p>`}],
- [{c:'night',bg:'helios',low:1,h:`<p class="kick">You earned</p><p class="big s">3,063</p><p class="lbl">gold</p><p class="txt">Coin and treasure only. A golden statue of a forgotten sun god was the biggest prize.</p>`},
-  {c:'gold',h:`<p class="kick">Your top 5 windfalls</p>${rank([{t:'Golden statue of Helios',s:'Zephyrus’ shrine, session 19',v:'1,000',ph:'☀'},{t:'Cerberus hoard',s:'56 pp, 125 gp and 389 sp',v:'724',tok:'t-pup'},{t:'The Troglodyte King’s sceptre',s:'A single mithral ingot',v:'500',tok:'t-trogking'},{t:'Basilisk gemstones',s:'Seven stones of 50 gp',v:'350',tok:'t-basilisk'},{t:'Korvetta’s gang',s:'Their hideout, session 11',v:'227',ph:'⚔'}])}`},
-  {c:'gold',top:1,h:`<p class="kick">And the rest</p>${rows([{t:'Helleka’s pearl',v:'100',tok:'t-helleka'},{t:'Bandit gear',v:'37'},{t:'Breaca’s purse',v:'35',tok:'t-breaca'},{t:'The Great Boar’s victims',v:'29',tok:'t-boar'},{t:'Faustus and Pamela',s:'20 of it went to charity',v:'25'},{t:'Bandits on the road',v:'15'},{t:'The griffon’s dead centurion',v:'14'},{t:'Silver in the dwarven quarters',v:'7'}].map(r=>({ph:'●',...r})))}<p class="tip">All amounts in gold pieces.</p>`},
-  {c:'wine',art:meander('#fbe9ec'),h:`<p class="kick">Your bags filled up with</p><p class="big">25</p><p class="lbl">magic items</p><p class="txt">Sixteen looted, nine given to you. Potions and scrolls not included.</p>`},
-  {c:'wine',top:1,h:`<p class="kick">Every magic item</p><p class="sub">LOOTED · 16</p>${rows([{t:'Headband of Intellect',s:'From the Troglodyte King',tok:'t-trogking'},{t:'Three mithral armours',s:'Breastplate, ring mail and a chain shirt',v:'×3'},{t:'Adamantine weapons',s:'Shortsword, spear and trident',v:'×3'},{t:'Adamantine javelins',v:'×6'},{t:'The broken shield of Estor Arkelander',s:'+1, and still broken'},{t:'Bulla Talisman',s:'From the Oracle’s temple'},{t:'Game of Twenty Squares',s:'From the Oracle’s temple'}])}<p class="sub">GIVEN · 9</p>${rows([{t:'Staff of Kentimane',s:'From Demetria’s heartwood, for Gaia',tok:'t-gaia'},{t:'Ring of Protection',s:'Cara’s family ring, from Demetria',tok:'t-cara'},{t:'Lunula Talisman',s:'From Sostrate'},{t:'Javelin of Lightning',s:'From Thericles'},{t:'Slumbering Dragon Vessel and Amulet of the Drunkard',s:'From Pythor',tok:'t-pythor',v:'×2'},{t:'Blade of Brightness',s:'From Damon the lich'},{t:'+1 Moon Sickle and +1 Herbalism Kit',s:'From the Oldwood druids',v:'×2'}])}`}],
- [{c:'gold',art:sun('#c9552c'),h:`<p class="kick">Your Fame reached</p><p class="big">21</p><p class="txt">Tales of your deeds have spread to the cities. Free food, drink and lodging in Estoria and Mytros.</p>`},
-  {c:'gold',top:1,h:`<p class="kick">How you earned it</p>${rows([{t:'Killing the Great Boar',v:'+1',tok:'t-boar'},{t:'Named Heroes of the Prophecy by Versi',v:'+2',ph:'✦'},{t:'Rescuing Alfie and helping his family',v:'+1',ph:'✦'},{t:'Stopping Estoria’s drought',v:'+3',ph:'✦'},{t:'Preventing Anora’s sacrifice',v:'+2',tok:'t-pythor'},{t:'Rescuing the children from the Mossy Temple',v:'+2',tok:'t-demetria'},{t:'Bringing peace to Woodhike',v:'+2',ph:'✦'},{t:'Claiming the arms of the First Dragonlord',v:'+3',tok:'t-graxis'},{t:'Taking the Mithral Mine back',v:'+3',tok:'t-cerberus'},{t:'Envoy of the Oldwoods',v:'+2',tok:'t-mound'}])}`}],
- [{c:'ink',h:`<p class="kick">You explored</p><p class="big s">15</p><p class="lbl">places in Thylea</p><div class="mosaic">${[['oracle','Oracle'],['estoria','Estoria'],['mossy','Mossy Temple'],['woodhike','Woodhike'],['necropolis','Telamok'],['falls','Arkelon Falls'],['forge','Mithral Forge'],['helios','Helios Shrine'],['grove','Empusa Grove']].map(p=>`<button class="tile" data-pop="p-${p[0]}"><img src="${im(p[0])}" alt=""><span>${p[1]}</span></button>`).join('')}</div><p class="tip">Tap a place for its story.</p>`},
-  {c:'ink',top:1,h:`<p class="kick">The road so far</p>${rows(places.map((p,k)=>({ph:k+1,t:p})))}`}],
- [{c:'night',art:sun('#e9b84a'),h:`<p class="kick">You met</p><p class="big s">4</p><p class="lbl">gods in person</p>${grid([['t-kyrah','Kyrah','kyrah','Music'],['t-pythor','Pythor','pythor','Battle'],['t-volkan','Volkan','volkan','The forge'],['t-sydon','Sydon','sydon','Storms']],2,130)}<p class="txt">One of them has been travelling with you all along.</p>`}],
- [{c:'ink',art:meander('#c9552c'),h:`<p class="kick">You put down</p><p class="big s">6</p><p class="lbl">named villains</p>${grid([['t-breaca','Breaca','breaca'],['t-helleka','Helleka','helleka'],['t-graxis','Graxis','graxis'],['t-trogking','Trog King','trogking'],['t-zephyrus','Zephyrus','zephyrus'],['empusa','Xanthe','xanthe']],3,110)}<p class="tip">Tap a face for their story.</p>`},
-  {c:'olive',art:waves('#f3f1df'),h:`<p class="kick">And you slew</p><p class="big s">7</p><p class="lbl">great beasts</p>${grid([['t-boar','Boar','boar'],['t-manticore','Manticore','manticore'],['t-basilisk','Basilisk','basilisk'],['t-mastiff','Mastiffs','mastiff'],['t-cerberus','Cerberi','cerberus'],['t-blemys','Blemys','blemys'],['t-mound','Mound','mound']],4,100)}<p class="tip">Tap a beast for its story.</p>`},
-  {c:'ink',h:`<p class="kick">In the troglodyte caves</p><p class="big">12</p><p class="lbl">troglodyte babies</p><div class="solo"><img src="${im('t-trog')}" alt=""></div><p class="quote">No mercy.</p>`},
-  {c:'wine',art:meander('#fbe9ec'),h:`<p class="kick">Deadliest foe of the year</p><div class="solo" data-pop="graxis"><img src="${im('t-graxis')}" alt=""></div><p class="lbl">Graxis the Butcher</p><p class="txt">Missed every single attack the first time. Came back and one-shot Ravelion.</p>`},
+ [{c:'clay',bg:'a-dawn',tint:0.6,h:`<p class="kick">You sat down at the table</p><p class="big">21</p><p class="lbl">times</p><p class="txt">Session zero on 27 May, then twenty sessions of heroism, bad decisions and pig training.</p>`},
+  {c:'gold',bg:'a-games',tint:0.6,h:`<p class="kick">Four heroes grew from level 1 to</p><p class="big">5</p>${grid(party,4,110)}`},
+  {c:'wine',bg:'a-streets',tint:0.6,h:`<p class="kick">Your Fame reached</p><p class="big">21</p><p class="txt">Tales of your deeds have spread to the cities. Free food, drink and lodging in Estoria and Mytros.</p>`},
+  {c:'wine',bg:'a-streets',tint:0.88,top:1,h:`<p class="kick">How you earned it</p>${rows([{t:'Killing the Great Boar',v:'+1',tok:'t-boar'},{t:'Named Heroes of the Prophecy by Versi',v:'+2',tok:'t-versi'},{t:'Rescuing Alfie and helping his family',v:'+1',tok:'t-alfie'},{t:'Stopping Estoria’s drought',v:'+3',tok:'t-sydon'},{t:'Preventing Anora’s sacrifice',v:'+2',tok:'t-anora'},{t:'Rescuing the children from the Mossy Temple',v:'+2',tok:'t-demetria'},{t:'Bringing peace to Woodhike',v:'+2',tok:'t-bandit'},{t:'Claiming the arms of the First Dragonlord',v:'+3',tok:'t-graxis'},{t:'Taking the Mithral Mine back',v:'+3',tok:'t-cerberus'},{t:'Envoy of the Oldwoods',v:'+2',tok:'t-druid'}])}`}],
+ [{c:'sea',bg:'a-oracle',tint:0.8,h:`<p class="kick">The Oracle gave you</p><p class="big">3</p><p class="lbl">Great Labours</p><ul class="chk"><li><i>✓</i><span>Drink from the Horn of Balmytria<small>The Mossy Temple, session 7</small></span></li><li><i>✓</i><span>Claim the arms of the First Dragonlord<small>The Tomb of Xander, session 14</small></span></li><li><i>✓</i><span>Light the fires of the Mithral Forge<small>The Mithral Mines, session 18</small></span></li></ul><p class="txt">All three done. Next: the road that got you there.</p>`}],
+ [{c:'ink',bg:'a-landscape',tint:0.6,h:`<p class="kick">You explored</p><p class="big s">15</p><p class="lbl">places in Thylea</p><div class="mosaic">${[['oracle','Oracle'],['estoria','Estoria'],['mossy','Mossy Temple'],['woodhike','Woodhike'],['necropolis','Telamok'],['falls','Arkelon Falls'],['forge','Mithral Forge'],['helios','Helios Shrine'],['grove','Empusa Grove']].map(p=>`<button class="tile" data-pop="p-${p[0]}"><img src="${im(p[0])}" alt=""><span>${p[1]}</span></button>`).join('')}</div><p class="tip">Tap a place for its story, or scroll down to follow the road.</p>`},
+  {c:'ink',top:1,journey:1,h:`<p class="kick">The road so far</p>${journey}`}],
+ [{c:'ink',bg:'a-tomb',tint:0.62,h:`<p class="kick">Your body count</p><div class="stats"><div><b>6</b><span>named villains</span></div><div><b>7</b><span>great beasts</span></div><div><b>12</b><span>troglodyte babies</span></div></div><p class="txt" style="opacity:.7;font-size:.85em;margin-top:1.4em">The babies were murdered in cold blood. By Ravelion.</p><p class="txt" style="opacity:.7;font-size:.85em;margin-top:.4em">The other kind of body count: 1. Ravelion and Demetria. We’re not asking.</p>`},
+  {c:'wine',bg:'a-necro',tint:0.6,h:`<p class="kick">Deadliest foe of the year</p><div class="solo" data-pop="graxis"><img src="${im('t-graxis')}" alt=""></div><p class="lbl">Graxis the Butcher</p><p class="txt">Missed every single attack the first time. Came back and one-shot Ravelion.</p>`},
   {c:'night',bg:'helios',low:1,h:`<p class="kick">Fight of the year</p><p class="lbl">Zephyrus at the Helios Shrine</p>${grid([['t-zephyrus','Zephyrus','zephyrus'],['t-blemys','His Blemys','blemys'],['t-dropje','Dropje','dropje']],3,96)}<p class="txt">The most nerve-racking fight of the year. And in the end, it was Dropje who saved the day.</p>`}],
- [{c:'clay',art:sun('#fff4e6'),h:`<p class="kick">Your crew grew by</p><p class="big s">4</p>${grid([['t-kyrah','Kyrah','kyrah'],['t-loreus','Loreus','loreus'],['t-dropje','Dropje','dropje'],['t-pup','The pup','pup']],2,140)}<p class="tip">Tap one to say hello.</p>`}],
+ [{c:'gold',bg:'a-ruins',tint:0.6,h:`<p class="kick">You earned</p><p class="big s">3,063</p><p class="lbl">gold</p><p class="txt">Coin and treasure only. A golden statue of a forgotten sun god was the biggest prize.</p>`},
+  {c:'gold',bg:'a-ruins',tint:0.88,h:`<p class="kick">Your top 5 windfalls</p>${rank([{t:'Golden statue of Helios',s:'Zephyrus’ shrine, session 19',v:'1,000'},{t:'Cerberus hoard',s:'56 pp, 125 gp and 389 sp',v:'724'},{t:'The Troglodyte King’s sceptre',s:'A single mithral ingot',v:'500'},{t:'Basilisk gemstones',s:'Seven stones of 50 gp',v:'350'},{t:'Korvetta’s gang',s:'Their hideout, session 11',v:'227'}])}<p class="txt">Plus 262 gp in pocket change: a pearl, a few purses and whatever the bandits had on them.</p>`},
+  {c:'wine',bg:'a-temple',tint:0.6,h:`<p class="kick">Your bags filled up with</p><p class="big">23</p><p class="lbl">magic items</p><p class="txt">Thirteen looted, ten given to you. Potions and scrolls not included.</p>`},
+  {c:'wine',bg:'a-temple',tint:0.9,top:1,h:`<p class="kick">Who carries what</p><p class="sub">MAGUS</p>${rows([{t:'Javelin of Lightning',s:'From Thericles',item:'i-jol'},{t:'Lunula Talisman',s:'From Sostrate',item:'i-lunula'},{t:'Slumbering Dragon Vessel',s:'From his father Pythor',item:'i-vessel'},{t:'Amulet of the Drunkard',s:'From his father Pythor',item:'i-drunkard'}])}<p class="sub">GAIA</p>${rows([{t:'Staff of Kentimane',s:'From Demetria’s heartwood',item:'i-staff'}])}<p class="sub">CARA</p>${rows([{t:'Ring of Protection',s:'Her family ring, from Demetria',item:'i-ring'},{t:'+1 Moon Sickle',s:'From the Oldwood druids',item:'i-sickle'},{t:'+1 Herbalism Kit',s:'From the Oldwood druids',item:'i-herbs'}])}<p class="sub">RAVELION</p>${rows([{t:'Mithral chain shirt',s:'From Volkan',item:'i-mithral'},{t:'Blade of Brightness',s:'A family heirloom, from Damon the lich',item:'i-sunblade'}])}<p class="sub">THE PARTY STASH</p>${rows([{t:'Headband of Intellect',s:'From the Troglodyte King',item:'i-headband'},{t:'Mithral armour',s:'A breastplate and ring mail',item:'i-mithral',v:'×2'},{t:'Adamantine weapons',s:'Shortsword, spear and trident',item:'i-adamantine',v:'×3'},{t:'Adamantine javelins',item:'i-javelins',v:'×6'},{t:'The shield of Estor Arkelander',s:'+1, and still broken',item:'i-shield'}])}`}],
+ [{c:'night',bg:'a-pantheon',tint:0.6,h:`<p class="kick">You met</p><p class="big s">4</p><p class="lbl">gods in person</p>${grid([['t-kyrah','Kyrah','kyrah','Music'],['t-pythor','Pythor','pythor','Battle'],['t-volkan','Volkan','volkan','The forge'],['t-sydon','Sydon','sydon','Storms']],2,130)}<p class="txt">One of them has been travelling with you all along. She is convinced she is your favourite.</p>`},
+  {c:'clay',bg:'a-crew',tint:0.6,h:`<p class="kick">Your crew grew by</p><p class="big s">4</p>${grid([['t-kyrah','Kyrah','kyrah'],['t-loreus','Loreus','loreus'],['t-dropje','Dropje','dropje'],['t-pup','The pup','pup']],2,140)}<p class="tip">Tap one to say hello.</p>`}],
  [{c:'night',bg:'oracle',low:1,h:`<p class="kick">You swore</p><p class="big">4</p><p class="lbl">sacred oaths</p><p class="txt">In Thylea, an oath is never just words.</p>`},
-  {c:'night',h:`<p class="kick">Your oaths</p>${rows([{t:'The Oath of Fellowship',s:'All four of you, at the Oracle’s temple',v:'S3',quad:party.map(p=>p[0])},{t:'Save the Mithral Forge',s:'Ravelion. Kept in session 18',v:'S5',tok:'t-ravelion'},{t:'Save Anora',s:'Magus, to his father Pythor. Kept on the Rock of Estor',v:'S5',tok:'t-magus'},{t:'The pact with Demetria',s:'Bring Saturnia’s heartwood back within one year. The clock is ticking.',v:'S7',tok:'t-demetria'}])}`}],
+  {c:'night',bg:'oracle',tint:0.88,h:`<p class="kick">Your oaths</p>${rows([{t:'The Oath of Fellowship',s:'All four of you, at the Oracle’s temple',v:'S3',tok:'t-versi'},{t:'Save the Mithral Forge',s:'Ravelion. Kept in session 18',v:'S5',tok:'t-ravelion'},{t:'Save Anora',s:'Magus, to his father Pythor. Kept on the Rock of Estor',v:'S5',tok:'t-magus'},{t:'The pact with Demetria',s:'Bring Saturnia’s heartwood back within one year. The clock is ticking.',v:'S7',tok:'t-demetria'}])}`},
+  {c:'night',bg:'storm',low:1,h:`<p class="kick">To keep that oath, all four of you</p><p class="lbl">were chained to the Rock of Estor</p><p class="txt">You offered yourselves to Sydon in Anora’s place. You had already killed the basilisks in secret. You survived.</p>`},
+  {c:'night',bg:'lutheria',low:1,h:`<p class="kick">Meanwhile, Lutheria sent you</p><p class="big">2</p><p class="lbl">nightmares</p><p class="quote">She knows exactly where it hurts.</p>`},
+  {c:'night',bg:'a-children',tint:0.92,h:`<p class="kick">What she whispered</p>${quotes([['t-magus','"You weren’t there. Again."','Magus'],['t-gaia','"She’s not coming back, sweetheart. You will always be alone."','Gaia'],['t-cara','"Who are you, really? Even he doesn’t know anymore."','Cara'],['t-ravelion','"The oath of a monster. What did you expect?"','Ravelion']])}`}],
  [{c:'night',bg:'pastoral',low:1,h:`<p class="kick">At the Wine Festival you won</p><p class="big s">4 / 4</p><p class="lbl">contests</p>`},
-  {c:'olive',art:waves('#f3f1df'),h:`<p class="kick">Festival champions</p>${grid([['t-magus','Magus','','Drinking'],['t-cara','Cara','','Dancing, with Loreus'],['t-gaia','Gaia','','Storytelling'],['t-ravelion','Ravelion','','Goatling toss']],2,130)}<p class="txt">Also at the festival: an invisible, drunk Gaia became the Trouser Ghost of Estoria.</p>`}],
- [{c:'night',bg:'lutheria',low:1,h:`<p class="kick">Lutheria sent you</p><p class="big">2</p><p class="lbl">nightmares</p><p class="quote">She knows exactly where it hurts.</p>`},
-  {c:'night',h:`<p class="kick">What she whispered</p>${quotes([['t-magus','"You weren’t there. Again."','Magus'],['t-gaia','"She’s not coming back, sweetheart. You will always be alone."','Gaia'],['t-cara','"Who are you, really? Even he doesn’t know anymore."','Cara'],['t-ravelion','"The oath of a monster. What did you expect?"','Ravelion']])}`},
-  {c:'night',bg:'storm',low:1,h:`<p class="kick">And once, all four of you</p><p class="lbl">were chained to the Rock of Estor</p><p class="txt">You offered yourselves to Sydon in Anora’s place. You had already killed the basilisks in secret. You survived.</p>`}],
- [{c:'night',art:sun('#e9b84a'),h:`<p class="kick">Last but not least</p><p class="lbl xl">Your highlights</p>${grid(party,4,80)}<p class="txt">The year in your own words.</p>`},
+  {c:'olive',bg:'a-satyr',tint:0.75,h:`<p class="kick">Festival champions</p>${grid([['t-magus','Magus','','Drinking'],['t-cara','Cara','','Dancing, with Loreus'],['t-gaia','Gaia','','Storytelling'],['t-ravelion','Ravelion','','Goatling toss']],2,130)}<p class="txt">Also at the festival: an invisible, drunk Gaia became the Broekenspook of Estoria.</p>`},
+  {c:'teal',bg:'a-rainbow',tint:0.6,h:`<p class="kick">Moment of the year</p><div class="solo" style="width:min(150px,40vw)"><img src="${im('t-ravelion')}" alt=""></div><p class="quote">"I am not a cow. I am a minotaur. I eat steak."</p><p class="txt">Ravelion, session 4</p>`},
+  {c:'teal',bg:'a-nymphs',tint:0.86,top:1,h:`<p class="kick">More moments</p>${quotes([['t-gaia','Stored a healing potion in her mouth to listen at a door, then spat it back.','Gaia, session 3'],['t-magus','Broke the flying swords by smashing them into each other.','Magus, session 3'],['t-gaia','Wild magic: a modron, a potted plant and a fourth eye above the third.','Gaia, session 5'],['t-magus','Went down... to slimes.','Magus, session 7'],['t-pythor','Lost an arm-wrestle to Pythor, won the slapping contest and kept slapping.','Magus, session 9'],['t-ravelion','Took Parthala, the centaur shopkeeper, on a date and bought the expensive wine. Two sessions later, he told her everything.','Ravelion, sessions 8 and 10'],['t-ravelion','Rolled a natural 20 and decided he is now great at the Game of Twenty Squares.','Ravelion, session 10'],['t-ravelion','Caught the broken bridge in a snowstorm with another natural 20.','Ravelion, session 12'],['t-magus','One-shot a rolling boulder.','Magus, session 13'],['t-dropje','Learned to play dead, mastered the backflip and never misses a meal.','Dropje']])}`}],
+ [{c:'night',bg:'a-voyage',tint:0.6,h:`<p class="kick">Last but not least</p><p class="lbl xl">Your highlights</p>${grid(party,4,80)}<p class="txt">The year in your own words.</p>`},
   {c:'night',bg:'pc-magus',low:1,h:`<p class="kick">Player highlight</p><p class="lbl">Magus</p><p class="quote">Treasured the small moments with the NPCs and the kids, dealt ruthless killing blows with his spear, and now that he knows his family may be alive, he wants to put down the drink.</p>`},
-  {c:'night',bg:'pc-gaia',low:1,h:`<p class="kick">Player highlight</p><p class="lbl">Gaia</p><p class="quote">Her answer is still on its way.</p>`},
+  {c:'night',bg:'pc-gaia',low:1,h:`<p class="kick">Player highlight</p><p class="lbl">Gaia</p><p class="quote">Landed a crit in the very first session, became the Broekenspook of Estoria, and somehow slipped out of Sydon’s grasp.</p>`},
   {c:'night',bg:'pc-cara',low:1,h:`<p class="kick">Player highlight</p><p class="lbl">Cara</p><p class="quote">Her answer is still on its way.</p>`},
   {c:'night',bg:'pc-ravelion',low:1,h:`<p class="kick">Player highlight</p><p class="lbl">Ravelion</p><p class="quote">His answer is still on its way.</p>`}],
- [{c:'ink',art:meander('#e9b84a'),h:`<p class="kick">Your year, month by month</p><ul class="mlist">${months.map(m=>`<li><b>${m[0]}</b><span>${m[1]}</span></li>`).join('')}</ul>`},
-  {c:'ink',top:1,h:`<p class="kick">The whole story</p>${months.map(m=>`<div class="month"><h3>${m[1]}</h3><p>${m[2]}</p>${m[3]?`<img src="${im(m[3])}" alt="">`:''}</div>`).join('')}`}],
- [{c:'teal',art:meander('#eefaf8'),h:`<p class="kick">Moment of the year</p><div class="solo" style="width:min(150px,40vw)"><img src="${im('t-ravelion')}" alt=""></div><p class="quote">"I am not a cow. I am a minotaur. I eat steak."</p><p class="txt">Ravelion, session 4</p>`},
-  {c:'teal',top:1,h:`<p class="kick">More moments</p>${quotes([['t-gaia','Held a healing potion in her mouth to listen at a door, then spat it back.','Gaia, session 3'],['t-magus','Broke the flying swords by smashing them into each other.','Magus, session 3'],['t-gaia','Wild magic: a modron, a potted plant and a fourth eye above the third.','Gaia, session 5'],['t-magus','Went down... to slimes.','Magus, session 7'],['t-pythor','Lost an arm-wrestle to Pythor, won the slapping contest and kept slapping.','Magus, session 9'],['t-ravelion','Rolled a natural 20 and decided he is now great at the Game of Twenty Squares.','Ravelion, session 10'],['t-ravelion','Caught the broken bridge in a snowstorm with another natural 20.','Ravelion, session 12'],['t-magus','One-shot a rolling boulder.','Magus, session 13'],['t-dropje','Learned to play dead. The backflip still needs work.','Dropje']])}`}],
- [{c:'night',bg:'ultros',low:1,h:`<p class="kick">Coming in 2027</p><p class="lbl xl">Summoned by the King</p><p class="txt">A hurricane over Mytros. A legendary ship called the Ultros. The Great Games. And a promise to Demetria that won’t wait.</p><p class="txt" style="font-weight:800">See you at the table.</p>`}]
+ [{c:'night',bg:'mytros',low:1,h:`<p class="kick">Coming in 2027</p><p class="lbl xl">Summoned by the King</p><p class="txt">A letter with the royal seal is waiting. Mytros calls for its Heroes of the Prophecy.</p><p class="txt">Kyrah’s instruments are still missing. Demetria is still counting the days. And Volkan’s forge is still burning.</p><p class="txt" style="font-weight:800">See you at the table.</p>`}]
 ];
 
 const app=document.getElementById('app'),col=document.getElementById('col'),bars=document.getElementById('bars'),rail=document.getElementById('rail'),count=document.getElementById('count'),pop=document.getElementById('pop'),popBody=document.getElementById('pop-body');
 bars.innerHTML=chapters.map(()=>'<i><b></b></i>').join('');
-let ch=0,p=0,panels=[],io=null;
+const LEGPTS=[];
+let ch=0,p=0,panels=[],io=null,sio=null,steps=[],step=-1;
+const NS='http://www.w3.org/2000/svg';
+const svgEl=(tag,attrs)=>{const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e};
+const pt=k=>[MP[k][0]*1000,MP[k][1]*661];
+const curve=(a,b,bend)=>{const dx=b[0]-a[0],dy=b[1]-a[1];return `Q${(a[0]+b[0])/2-dy*bend} ${(a[1]+b[1])/2+dx*bend} ${b[0]} ${b[1]}`};
+
+function buildRoute(box){
+ const defs=box.querySelector('defs'),route=box.querySelector('.route'),dots=box.querySelector('.stops');
+ STEPS.forEach((st,i)=>{
+  if(i===0)return;
+  const seg=(x,y)=>ROADS[`${x}-${y}`]||[...ROADS[`${y}-${x}`]].reverse();
+  const from=STEPS[i-1].k,pts=st.via?[...seg(from,'estoria'),...seg('estoria',st.k).slice(1)]:seg(from,st.k);
+  LEGPTS[i]=pts;
+  const d='M'+pts.map(q=>q.join(' ')).join(' L');
+  const m=svgEl('mask',{id:`leg${i}`,maskUnits:'userSpaceOnUse',x:-50,y:-50,width:1100,height:760});
+  const r=svgEl('path',{d,class:'reveal'});m.appendChild(r);defs.appendChild(m);
+  const g=svgEl('g',{mask:`url(#leg${i})`,class:'leg','data-i':i});
+  g.appendChild(svgEl('path',{d,class:'halo'}));g.appendChild(svgEl('path',{d,class:'trail'}));route.appendChild(g);
+  const L=Math.ceil(r.getTotalLength())+2;r.style.transition='none';r.style.strokeDasharray=L;r.style.strokeDashoffset=L;r.dataset.len=L;r.getBoundingClientRect();getComputedStyle(r).strokeDashoffset;r.style.transition='';r.dataset.dur=Math.min(6,Math.max(2.2,L/120)).toFixed(1);
+ });
+ [...new Set(STEPS.map(s=>s.k))].forEach(k=>{const [x,y]=pt(k),g=svgEl('g',{class:'stop','data-k':k});g.appendChild(svgEl('circle',{class:'ring',cx:x,cy:y,r:5}));g.appendChild(svgEl('circle',{class:'dot',cx:x,cy:y,r:5}));dots.appendChild(g)});
+}
+let anim=0,animT=0;
+function camera(world,vw,vh,x,y,z){
+ const sc=Math.max(z,vw/1000,vh/661),tx=Math.min(0,Math.max(vw-1000*sc,vw/2-x*sc)),ty=Math.min(0,Math.max(vh-661*sc,vh/2-y*sc));
+ world.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
+}
+const bbox=pts=>{const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);return [(x0+x1)/2,(y0+y1)/2,x1-x0,y1-y0]};
+const FZ=1.45;
+function setStep(n){
+ if(n===step)return;step=n;cancelAnimationFrame(anim);clearTimeout(animT);
+ const box=col.querySelector('.mapbox');if(!box)return;
+ const world=box.querySelector('.world'),vw=box.clientWidth,vh=box.clientHeight,last=n>=STEPS.length;
+ world.style.transition='';
+ const reveals=[...box.querySelectorAll('.reveal')];
+ reveals.forEach((r,j)=>{r.style.transition='none';if(j+1<n)r.style.strokeDashoffset=0;else if(j+1>n)r.style.strokeDashoffset=r.dataset.len});
+ const seen=new Set(STEPS.slice(0,Math.min(n,STEPS.length-1)+1).map(s=>s.k));
+ box.querySelectorAll('.stop').forEach(g=>{g.classList.toggle('on',seen.has(g.dataset.k));g.classList.toggle('cur',!last&&g.dataset.k===STEPS[n].k)});
+ box.querySelectorAll('.leg').forEach(g=>g.classList.toggle('cur',+g.dataset.i===n));
+ world.classList.toggle('over',last);
+ steps.forEach((s,j)=>s.classList.toggle('on',j===n));
+ if(last){const [x,y,w,h]=bbox(LEGPTS.filter(Boolean).flat());return camera(world,vw,vh,x,y,Math.min(vw/(w+60),vh/(h+60)))}
+ const dest=pt(STEPS[n].k),r=reveals[n-1];
+ if(!r||parseFloat(r.style.strokeDashoffset)===0)return camera(world,vw,vh,dest[0],dest[1],FZ);
+ const k=STEPS[n].k,before=STEPS.slice(0,n).some(s=>s.k===k),stop=box.querySelector(`.stop[data-k="${k}"]`);
+ if(!before)stop.classList.remove('on','cur');
+ const L=+r.dataset.len,dur=+r.dataset.dur*1000,p0=r.getPointAtLength(0);
+ camera(world,vw,vh,p0.x,p0.y,FZ);
+ const look=d=>{let x=0,y=0;for(const o of [-90,-45,0,45,90]){const q=r.getPointAtLength(Math.max(0,Math.min(L,d+o)));x+=q.x;y+=q.y}return [x/5,y/5]};
+ animT=setTimeout(()=>{
+  world.style.transition='none';
+  let [cx,cy]=[p0.x,p0.y],done=0;const t0=performance.now();
+  const tick=now=>{
+   const t=Math.min(1,(now-t0)/dur),[tx,ty]=t<1?look(L*t):dest;
+   r.style.strokeDashoffset=L*(1-t);
+   if(t>=1&&!done){done=1;stop.classList.add('on','cur')}
+   cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;camera(world,vw,vh,cx,cy,FZ);
+   if(t<1||Math.hypot(tx-cx,ty-cy)>.5)anim=requestAnimationFrame(tick);else world.style.transition='';
+  };
+  anim=requestAnimationFrame(tick);
+ },1100);
+}
 
 function panelHTML(d,k,n){
  const [bg,fg]=C[d.c],last=ch===chapters.length-1;
  const hint=k<n-1?`<p class="hint">Scroll down <span>↓</span></p>`:last?'':`<p class="hint">${d.hint||'Tap to continue'}</p>`;
- const back=d.bg?`<img class="bg" src="${im(d.bg)}" alt=""><div class="shade"></div>`:(d.art||'');
- return `<section class="panel${d.low?' low':''}${d.top?' top':''}${d.bg?' photo':''}" style="--pbg:${bg};--pfg:${fg}">${back}${d.h}${hint}</section>`;
+ const back=d.bg?`<img class="bg" src="${im(d.bg)}" alt="">${d.tint?`<div class="tint" style="opacity:${d.tint}"></div>`:'<div class="shade"></div>'}`:(d.art||'');
+ return `<section class="panel${d.low?' low':''}${d.top?' top':''}${d.bg&&!d.tint?' photo':''}${d.journey?' journey':''}" style="--pbg:${bg};--pfg:${fg}">${back}${d.h}${hint}</section>`;
 }
 function preload(n){(chapters[n]||[]).forEach(d=>{if(d.bg){const x=new Image();x.src=im(d.bg)}})}
 function render(n,k=0){
  ch=Math.max(0,Math.min(chapters.length-1,n));
  const list=chapters[ch];
  col.innerHTML=list.map((d,j)=>panelHTML(d,j,list.length)).join('');
- panels=[...col.children];
+ app.style.setProperty('--colh',col.clientHeight+'px');
+ panels=[...col.querySelectorAll('.panel')];
  rail.innerHTML=list.length>1?list.map(()=>'<i></i>').join(''):'';
  if(io)io.disconnect();
  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)activate(panels.indexOf(e.target))}),{root:col,rootMargin:'-45% 0px -45% 0px'});
  panels.forEach(x=>io.observe(x));
+ if(sio)sio.disconnect();
+ steps=[...col.querySelectorAll('.step')];step=-1;
+ const box=col.querySelector('.mapbox');
+ if(box){
+  buildRoute(box);
+  sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.i)}),{root:col,rootMargin:'-52% 0px -44% 0px'});
+  steps.forEach(s=>sio.observe(s));
+  requestAnimationFrame(()=>{const mw=col.querySelector('.mapwrap');col.style.setProperty('--mapoff',(parseFloat(getComputedStyle(mw).top)+mw.offsetHeight-14)+'px')});
+  requestAnimationFrame(()=>setStep(0));
+ }
  k=Math.max(0,Math.min(panels.length-1,k));
  col.scrollTop=panels[k].offsetTop;
  activate(k);
@@ -248,8 +360,8 @@ function render(n,k=0){
 function activate(k){
  if(k<0)return;
  p=k;
- const el=panels[k];
- el.classList.add('in');
+ col.style.scrollSnapType=panels[k].offsetHeight>col.clientHeight+8?'y proximity':'';
+ panels[k].classList.add('in');
  const [bg,fg]=C[chapters[ch][k].c];
  app.style.setProperty('--bg',bg);app.style.setProperty('--fg',fg);
  [...bars.children].forEach((b,j)=>b.firstChild.style.width=j<ch?'100%':j>ch?'0':`${(k+1)/panels.length*100}%`);
@@ -258,17 +370,24 @@ function activate(k){
  const h=`#${ch+1}${k?'.'+(k+1):''}`;
  if(location.hash!==h)history.replaceState(null,'',h);
 }
-const go=el=>col.scrollTo({top:el.offsetTop,behavior:'smooth'});
+const go=top=>col.scrollTo({top,behavior:'smooth'});
+const inCol=el=>el.getBoundingClientRect().top-col.getBoundingClientRect().top+col.scrollTop;
+const stepTarget=s=>{const mw=col.querySelector('.mapwrap');return inCol(s)-(mw?parseFloat(getComputedStyle(mw).top)+mw.offsetHeight-14:col.clientHeight*.45)};
 function next(){
- const el=panels[p],bottom=el.offsetTop+el.offsetHeight,view=col.scrollTop+col.clientHeight;
- if(bottom-view>10)col.scrollBy({top:col.clientHeight*.85,behavior:'smooth'});
- else if(p<panels.length-1)go(panels[p+1]);
+ const el=panels[p];
+ const ss=[...el.querySelectorAll('.step')];
+ if(ss.length){const nx=ss.find(s=>stepTarget(s)>col.scrollTop+8);if(nx){go(stepTarget(nx));return}}
+ const bottom=el.offsetTop+el.offsetHeight,view=col.scrollTop+col.clientHeight;
+ if(bottom-view>10)go(Math.min(col.scrollTop+col.clientHeight*.85,bottom-col.clientHeight));
+ else if(p<panels.length-1)go(panels[p+1].offsetTop);
  else if(ch<chapters.length-1)render(ch+1);
 }
 function prev(){
  const el=panels[p];
- if(col.scrollTop-el.offsetTop>10)col.scrollBy({top:-col.clientHeight*.85,behavior:'smooth'});
- else if(p>0)go(panels[p-1]);
+ const ss=[...el.querySelectorAll('.step')].reverse();
+ if(ss.length){const pv=ss.find(s=>stepTarget(s)<col.scrollTop-8);if(pv&&stepTarget(pv)>el.offsetTop){go(stepTarget(pv));return}}
+ if(col.scrollTop-el.offsetTop>10)go(Math.max(el.offsetTop,col.scrollTop-col.clientHeight*.85));
+ else if(p>0)go(panels[p-1].offsetTop);
  else if(ch>0)render(ch-1);
 }
 function openPop(key){
@@ -276,9 +395,9 @@ function openPop(key){
  const wide=!d[0].startsWith('t-')&&d[0]!=='empusa';
  popBody.innerHTML=`<img class="${wide?'wide':'tok'}" src="${im(d[0])}" alt=""><div class="body"><p class="meta">${d[1].toUpperCase()}</p><h2 id="pop-title">${d[2]}</h2><p>${d[3]}</p></div>`;
  pop.classList.add('open');
- const pane=pop.querySelector('.pane');pane.scrollTop=0;pane.focus();
+ const pane=pop.querySelector('.pane');pane.scrollTop=0;pane.focus({preventScroll:true});
 }
-function shut(){pop.classList.remove('open');col.focus()}
+function shut(){pop.classList.remove('open');col.focus({preventScroll:true})}
 col.tabIndex=-1;
 col.addEventListener('click',e=>{
  const t=e.target.closest('[data-pop]');
@@ -286,16 +405,16 @@ col.addEventListener('click',e=>{
  const r=app.getBoundingClientRect();
  (e.clientX-r.left<r.width*.3?prev:next)();
 });
-col.addEventListener('keydown',e=>{const t=e.target.closest('[data-pop]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();openPop(t.dataset.pop)}});
 document.getElementById('close').onclick=shut;
 pop.onclick=e=>{if(e.target===pop)shut()};
 document.addEventListener('keydown',e=>{
  if(pop.classList.contains('open')){if(e.key==='Escape')shut();return}
- if(e.target.closest&&e.target.closest('[data-pop]')&&(e.key==='Enter'||e.key===' '))return;
+ const t=e.target.closest&&e.target.closest('[data-pop]');
+ if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPop(t.dataset.pop);return}
  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
  else if(e.key==='ArrowLeft'){e.preventDefault();prev()}
- else if(e.key==='ArrowDown'&&p<panels.length-1&&col.scrollTop+col.clientHeight>=panels[p].offsetTop+panels[p].offsetHeight-10){e.preventDefault();go(panels[p+1])}
 });
+window.addEventListener('resize',()=>app.style.setProperty('--colh',col.clientHeight+'px'));
 let sx=null,sy=0;
 col.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 col.addEventListener('touchend',e=>{
